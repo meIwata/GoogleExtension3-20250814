@@ -10,7 +10,8 @@ function renderReadingTime(article) {
     const words = text.matchAll(wordMatchRegExp);
     // matchAll returns an iterator, convert to array to get word count
     const wordCount = [...words].length;
-    const readingTime = Math.round(wordCount / 200);
+    // const readingTime = Math.round(wordCount / 200);
+    const readingTime = Math.max(1, Math.round(wordCount / 200)); // 少於 1 分鐘的文章也顯示為 1 分鐘，無條件
     const badge = document.createElement("p");
     // Use the same styling as the publish information in an article's header
     badge.classList.add("color-secondary-text", "type--caption");
